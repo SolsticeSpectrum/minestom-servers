@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id "com.github.johnrengelman.shadow" version "6.1.0"
+}
+
+group 'cz.boxfight'
+version '1.0'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://jitpack.io' }
+    maven { url 'https://repo.minebench.de/' }
+}
+
+dependencies {
+    compileOnly 'org.projectlombok:lombok:1.18.22'
+    annotationProcessor 'org.projectlombok:lombok:1.18.22'
+    testCompileOnly 'org.projectlombok:lombok:1.18.22'
+    testAnnotationProcessor 'org.projectlombok:lombok:1.18.22'
+    implementation 'com.github.Minestom:Minestom:0875becdc7'
+    implementation 'de.themoep:minedown-adventure:1.7.1-SNAPSHOT'
+}
+
+// Code sample, be sure to modify the 'Main-Class' value
+// based on your application
+jar {
+    manifest {
+        attributes 'Main-Class': 'cz.boxfight.lobby.LobbyServer',
+                "Multi-Release": true
+    }
+}
+
+compileJava.options.encoding = 'UTF-8'
+
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+}
+
+test {
+    useJUnitPlatform()
+}
